@@ -13,7 +13,7 @@ In this table:
      n       :   byte value (8 bits)
     nn       :   word value (16 bits)
     aa       :   address
-
+     r       :   register number
 
 
 
@@ -133,8 +133,8 @@ You can use   (IY+   operand wherever you can use   (IX+   operand.
     MIRROR                                  MIRROR A                   
     MULD,E                                  MUL                        
     NEG                                     NEG                        
-    NEXTREGA         r  REG,                NEXTREG nn, A              
-    NEXTREG   n  N,  r  REG,                NEXTREG nn, nn             
+    NEXTREGA  r  P,                         NEXTREG r,A              
+    NEXTREG   r  P,  n  V,                  NEXTREG r,n             
     NOP                                     NOP                        
     OR       (HL)|                          OR (HL)                    
     OR   (IY+ d )|                          OR (IXY+d)                 
@@ -150,8 +150,6 @@ You can use   (IY+   operand wherever you can use   (IX+   operand.
     OUTINB                                  OUTINB                     
     PIXELAD                                 PIXELAD                    
     PIXELDN                                 PIXELDN                    
-                               
-                               
     POP        AF|                          POP AF                     
     POP        rr|                          POP BC/DE/HL               
     POPIY / POPIX                           POP IXY                    
