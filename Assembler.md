@@ -41,5 +41,6 @@ check that the Albert's core provided.
 
 Z80N extensions are all ED-prefixed, so I followed the same path
 introducing some new COMMAER to enforce a better syntax check.
-   REG,       used by NEXTREG and NEXTREGA 
-   LH,        used by PUSHN that strangely needs hi-lo bytes swapped
+
+    V,         used by NEXTREG 
+    LH,        used by PUSHN that strangely needs hi-lo bytes swapped
