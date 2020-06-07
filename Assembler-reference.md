@@ -33,8 +33,12 @@ You can use   (IY+   operand wherever you can use   (IX+   operand.
     ADDA        n    N,                     ADD A, n                   
     ADDA        r|                          ADD A, r                   
     ADDHL      rr|                          ADD HL, BC/DE/HL/SP        
-    ADDHL,A  /  ADDDE,A  /  ADDBC,A         ADD HL/DE/BC, A            
-    ADDrr,     nn   NN,                     ADD HL/DE/BC, nnnn         
+    ADDHL,A                                 ADD HL, A            
+    ADDDE,A                                 ADD DE, A            
+    ADDBC,A                                 ADD BC, A            
+    ADDHL,     nn   NN,                     ADD HL, nnnn         
+    ADDDE,     nn   NN,                     ADD DE, nnnn         
+    ADDBC,     nn   NN,                     ADD BC, nnnn         
     ADDIY      rr|                          ADD IXY, BC/DE/IXY/SP      
     ANDA     (HL)|                          AND (HL)                   
     ANDA (IY+ n )|                          AND (IXY+d)                
@@ -63,8 +67,9 @@ You can use   (IY+   operand wherever you can use   (IX+   operand.
     DAA                                     DAA                        
     DEC     (HL)'|                          DEC (HL)                   
     DEC  (IY+ d )|                          DEC (IXY+d)                
-    DECX rr|                                DEC BC/DE/HL/SP            
-    DECIY / DECIX                           DEC IXY                    
+    DECX       rr|                          DEC BC/DE/HL/SP            
+    DECIX                                   DEC IX                   
+    DECIY / DECIX                           DEC IY                    
     DEC        r'|                          DEC r                      
     DI                                      DI                         
     DJNZ        d    D,                     DJNZ n                     
@@ -82,7 +87,8 @@ You can use   (IY+   operand wherever you can use   (IX+   operand.
     INC     (HL)'|                          INC (HL)                   
     INC  (IY+ d )|                          INC (IXY+d)                
     INCX       rr|                          INC BC/DE/HL/SP            
-    INCIY / DECIX                           INC IXY                    
+    INCIX                                   INC IX                    
+    INCIY                                   INC IY                    
     INC        r'|                          INC r                      
     IND                                     IND                        
     INDR                                    INDR                       
@@ -115,7 +121,8 @@ You can use   (IY+   operand wherever you can use   (IX+   operand.
     LDX       IY|   nn   NN,                LD IXY, nn                 
     LDRA                                    LD R, A                    
     LDSPHL                                  LD SP, HL                  
-    LDSPIY / LDSPIX                         LD SP, IXY                 
+    LDSPIX                                  LD SP, IX                 
+    LDSPIY                                  LD SP, IY                 
     LD        r'|      (HL)|                LD r, (HL)                 
     LD        r'|  (IY+ d )|                LD r, (IXY+d)              
     LD        r'|         r|                LD r, r'                   
@@ -130,7 +137,7 @@ You can use   (IY+   operand wherever you can use   (IX+   operand.
     LDIX                                    LDIX                       
     LDPIRX                                  LDPIRX                     
     LDWS                                    LDWS                       
-    MIRROR A                                MIRROR A                   
+    MIRRORA                                 MIRROR A                   
     MUL                                     MUL                        
     NEG                                     NEG                        
     NEXTREGA  r  P,                         NEXTREG r,A              
@@ -152,9 +159,11 @@ You can use   (IY+   operand wherever you can use   (IX+   operand.
     PIXELDN                                 PIXELDN                    
     POP        AF|                          POP AF                     
     POP        rr|                          POP BC/DE/HL               
-    POPIY / POPIX                           POP IXY                    
+    POPIX                                   POP IX                    
+    POPIY                                   POP IY                    
     PUSH       rr|                          PUSH BC/DE/HL/AF           
-    PUSHIY / PUSHIX                         PUSH IXY                   
+    PUSHIX                                  PUSH IX                   
+    PUSHIY                                  PUSH IY                   
     PUSHN      nn   NN,                     PUSH nnnn                  
     RES         b|     (HL)|                RES b,(HL)                 
     RES         b| (IY+ d )|                RES b,(IXY+d)              
