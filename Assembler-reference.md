@@ -130,8 +130,8 @@ You can use   (IY+   operand wherever you can use   (IX+   operand.
     LDIX                                    LDIX                       
     LDPIRX                                  LDPIRX                     
     LDWS                                    LDWS                       
-    MIRROR                                  MIRROR A                   
-    MULD,E                                  MUL                        
+    MIRROR a                                MIRROR A                   
+    MUL                                     MUL                        
     NEG                                     NEG                        
     NEXTREGA  r  P,                         NEXTREG r,A              
     NEXTREG   r  P,  n  V,                  NEXTREG r,n             
