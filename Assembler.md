@@ -32,7 +32,7 @@ Next, I renamed some single byte op-code to have a better _near-Z80_ notation.
 To avoid some Forth-Assembler name clash, I preferred to use some peculiar notation for some op-codes,  for example   EXAFAF      EX(SP)HL     EXDEHL   instead of    EX AF, AF'  EX (SP),HL   EX DE,HL
 
 Also, I preferred to explicitly say A for all arithmetic/logic opcodes, 
-e.g.  ADDA... instead of ADD A, and so on.
+e.g.  ANDA r|  instead of  AND r  and so on.
 IX and IY index-register caused the most trouble because they add both a
 prefix and (often) a displacement and because they can be
 used in conjunction with CB prefix. In this case I use some custom
