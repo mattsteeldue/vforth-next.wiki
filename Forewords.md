@@ -6,6 +6,6 @@ I recently did a Google search on my name and Forth and with surprise I found [M
 
 My purpose was to make effective the use of the Microdrive within the Forth environment. The result was satisfying, but due to the fragility of the Spectrum keyboard, I had to shelve everything. 
 
-Later, in the 1992, G.A. Lunter developed his Spectrum Emulator but only in the 1996 with the release 3.05 that supported the Microdrive, I was able to revive that old Forth.
+Later, in the 1992, G.A. Lunter developed his Spectrum Emulator but only in the 1996 with the release 3.05 that supported the Microdrive, I was able to revive that old Forth. Many years later I ported to MGT DISCiPLE disk system within the same emulator. All this work produced some [version]
 
 This place the version I am porting to __Sinclair ZX Spectrum Next__.
