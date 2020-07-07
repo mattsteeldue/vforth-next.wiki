@@ -4,6 +4,6 @@ Welcome to the Next Forth wiki!
 
 * [Forewords](Forewords)
 * [Previous versions](PreviousVersions)
-* [Next Forth](Next-Forth)
+* [Next Forth main features](Next-Forth)
 * [The Assembler vocabulary](Assembler)
 * [Assembler reference](Assembler-reference)
