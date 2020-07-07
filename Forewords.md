@@ -20,6 +20,6 @@ The porting phase was to rewrite from paper inside the ZX Spectrum using GENS-3 
 
 This phase was very slow and tedious, but once I coded enough Forth words I was able to continue faster. Sadly enough the _compact-cassettes_ I thought contain the Assembler source code were inadvertently overvritten... and the original source code lost. So this Forth is still now capable of great run but has no real source code. I already did a recovery effort in Summer 2000, but I was not yet satisfied of the results.
 
-Many years later I ported to MGT DISCiPLE disk system within the same emulator. I also integrated 64 columns display stystem. All this work produced some [versions]
+Many years later I ported to MGT DISCiPLE disk system within the same emulator. I also integrated 64 columns display stystem. All this work produced some [versions](PreviousVersions).
 
 The last porting, still working in progress, is to the new __Sinclair ZX Spectrum Next__.
