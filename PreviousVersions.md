@@ -1,5 +1,3 @@
-# Previous Versions 
-
 ## vForth 1.1 and 1.2
 
     (https://www.youtube.com/watch?v=AZ4J0RzFUaI)
@@ -13,11 +11,11 @@ The TASK involved here was to modify Albert's "8080 Assembler" to became a "Z80 
 
 At the time I coded it, in the download page a as110.zip file was available, now I see a newer one as4d0.zip
 So in the !Blocks.bin file you will find the following blocks:
-Blocks from #101 to #119 builds up the compiler-compiler to prepare the proper ASSEMBLER dictionary.
-Blocks from #120 to #139 contain the ASSEMBLER dictionary definitions. At the botton of each block there is one or two line of using example.
-Blocks from #140 to #149 contain semantic for IF-THEN-ELSE or BEGIN-UNTIL near-jump structure to make easy coding these structures in Assembler.
-Blocks from #150 to #159 are for test and verification.
-Blocks from #150 to #165 are for test and verification.
+Blocks from #101 to #119 builds up the compiler-compiler to prepare the proper ASSEMBLER dictionary. <br>
+Blocks from #120 to #139 contain the ASSEMBLER dictionary definitions. At the botton of each block there is one or two line of using example.<br>
+Blocks from #140 to #149 contain semantic for IF-THEN-ELSE or BEGIN-UNTIL near-jump structure to make easy coding these structures in Assembler.<br>
+Blocks from #150 to #159 are for test and verification.<br>
+Blocks from #150 to #165 are for test and verification.<br>
 
 You can code using this Forth-Assembler using the real Z80 instructions "compressing" and adding modifiers and arguments to complete the instruction.
 
@@ -61,30 +59,18 @@ Reading from serial-port to LOAD source into vocabulary was the next step. So, I
 
 
 
-## mdr-cruncher (https://github.com/mattsteeldue/zxmdr)
+## mdr-cruncher 
+    https://github.com/mattsteeldue/zxmdr
 
-When Marcus Cruz wrote me in May 2015 this version was shelved since many years... but his email really surprised me and restored the will to improve this version. 
-
-Later, he gave me the suggestion to write an utility to easily manipualte .mdr "Microdrive" that proved very useful to myself and some people around (https://sites.google.com/view/vforth/mdr-cruncher).
-
-I wrote it in Perl, my 2nd preferred language after Forth.
+When Marcus Cruz wrote me in May 2015, this version was shelved since many years... but his email really surprised me and restored the will to improve this version. Later, he gave me the suggestion to write an utility to easily manipualte .mdr "Microdrive" that proved very useful to myself and some people around (https://sites.google.com/view/vforth/mdr-cruncher). I wrote it in Perl, my 2nd preferred language after Forth.
 
 
+## vForth 1.4s
+    https://sites.google.com/view/vforth/vforth1413
 
-vForth 1.4s
-https://sites.google.com/view/vforth/vforth1413
+The aim here was to recompile the whole thing in Forth. I begun to use more decimal version numbers after 1.4, so I issued 1.41, 1.42, 1.421 and so on... Another step ahead was the will to port the Block system to work with MGT DiSCIPLE disk interface and these version were stable enough to deserve a proper site publication: (https://sites.google.com/view/vforth/vforth1413)
 
-The aim here was to recompile the whole thing in Forth. I begun to use more decimal version numbers after 1.4, so I issued 1.41, 1.42, 1.421 and so on
-
-Another step ahead was the will to port the Block system to work with MGT DiSCIPLE disk interface. 
-
-These version were stable enough to deserve a proper site publication: 
-
-
-This lead me to code the same way for the just delivered ZX Spectrum Next, so the latest version 1.413n - build 20200519 to complete the porting of Block system to the very last version of NEXTZXOS. 
+This lead me to code the same way for the just delivered *ZX Spectrum Next*, so the latest version 1.413n - build 20200519 to complete the porting of Block system to the very last version of NEXTZXOS (https://sites.google.com/view/vforth/vforth1413-next).
 
 
 
-
-vForth
-https://sites.google.com/view/vforth/vforth1413-next?authuser=0
