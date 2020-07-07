@@ -6,6 +6,20 @@ I recently did a Google search on my name and Forth and with surprise I found [M
 
 My purpose was to make effective the use of the Microdrive within the Forth environment. The result was satisfying, but due to the fragility of the Spectrum keyboard, I had to shelve everything. 
 
-Later, in the 1992, G.A. Lunter developed his Spectrum Emulator but only in the 1996 with the release 3.05 that supported the Microdrive, I was able to revive that old Forth. Many years later I ported to MGT DISCiPLE disk system within the same emulator. All this work produced some [version]
+Later, in the 1992, G.A. Lunter developed his Spectrum Emulator but only in the 1996 with the release 3.05 that supported the Microdrive, I was able to revive that old Forth. 
 
-This place the version I am porting to __Sinclair ZX Spectrum Next__.
+I first coded this Forth using GENS-3 directly on a real Spectrum. Later I had to use those emulators which supported Microdrives.
+
+I had the chance, every so often, to review and improve this Forth version, without publishing on the site [...], that is the web site I kept online for some years. I had to leave it behind because I lost any grant due to the migration from geocities.com to its current location.
+
+The microdrive cartridge offers a way to keep at hand some library utilities so the Forth core can be kept small, under 8K or so.
+
+During White Lightning disclosure I realized that the code was much more 8080 oriented than Z80 oriented, in that I noticed the lack of use of Z80 peculiar instructions (CB or FD prefix) in case it would have fitted better.
+
+The porting phase was to rewrite from paper inside the ZX Spectrum using GENS-3 assembler, adding and testing the source as soon as possible still using Basic and small assembler routines.
+
+This phase was very slow and tedious, but once I coded enough Forth words I was able to continue faster. Sadly enough the _compact-cassettes_ I thought contain the Assembler source code were inadvertently overvritten... and the original source code lost. So this Forth is still now capable of great run but has no real source code. I already did a recovery effort in Summer 2000, but I was not yet satisfied of the results.
+
+Many years later I ported to MGT DISCiPLE disk system within the same emulator. I also integrated 64 columns display stystem. All this work produced some [versions]
+
+The last porting, still working in progress, is to the new __Sinclair ZX Spectrum Next__.
