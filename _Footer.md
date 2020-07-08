@@ -1,1 +1,1 @@
-F15 - a Sinclair ZX Spectrum Next Forth
+Forth-Next - a Sinclair ZX Spectrum Next Forth
