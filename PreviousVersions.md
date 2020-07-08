@@ -4,13 +4,11 @@ http://www.oocities.org/matteo_vitturi <br>
 https://www.youtube.com/watch?v=AZ4J0RzFUaI <br>
 https://www.youtube.com/watch?v=xbyswbEdFcs <br>
 
-The next piece of code  I wrote came from the strong need of a Forth Assembler, after a little Internet search I found [Albert van der Horst's work available here](https://github.com/albertvanderhorst/ciasdis). In particular I carefully studied the two Forth sources as80.frt and asgen.frt to get some clue to port his work to be effective within a _vintage_ Sinclair ZX Spectrum system with a ZX-Microdrive. As far I can see, I used an older version than these above. You can recognize asgen.frt in screens between 100 and 119 and as80.frt in screens from 120.
+One of the piece of code I wrote in Forth came from the need of a Forth Assembler: after a little Internet search I found [Albert van der Horst's work available here](https://github.com/albertvanderhorst/ciasdis). In particular I carefully studied the two Forth sources as80.frt and asgen.frt to get some clue to port his work to be effective within a _vintage_ Sinclair ZX Spectrum system with a ZX-Microdrive. As far I can see, I used an older version than these above. You can recognize asgen.frt in screens between 100 and 119 and as80.frt in screens from 120. At the time I coded it, in the download page a as110.zip file was available, now I see a newer one as4d0.zip as I said.
 
-I see now that such an unusual Z80 Assembler is one of the more interesting piece of code I wrote in Forth. Let me briefly introduce it. This comes from a personal custom evolution of what I found in this page (http://home.hccnet.nl/a.w.m.van.der.horst/forthassembler.html) where I found a nice *8080 Assembler for Forth*. What I really did is filling the gap between  8080  and  Z80.
+The task involved here was to modify Albert's "8080 Assembler" to became a "Z80 Assembler" and my first aim was to simply build an assembler, so I ignored the dis-assembler part and to reduce the overall size I also omit wide part of it. What I really did is filling the gap between  8080  and  Z80.
 
-The TASK involved here was to modify Albert's "8080 Assembler" to became a "Z80 Assembler": my first aim was to build simply the assembler so I ignored the dis-assembler part and to reduce the overall size I also omit wide part of it.
-
-At the time I coded it, in the download page a as110.zip file was available, now I see a newer one as4d0.zip as I said.
+I see now that such an unusual Z80 Assembler is one of the more interesting piece of code I wrote in Forth. 
 
 
 So in the __!Blocks.bin__ file you will find the following blocks:
@@ -20,20 +18,20 @@ Blocks from #140 to #149 contain semantic for IF-THEN-ELSE or BEGIN-UNTIL near-j
 Blocks from #150 to #159 are for test and verification.<br>
 Blocks from #150 to #165 are for test and verification.<br>
 
-You can code using this Forth-Assembler using the real Z80 instructions "compressing" and adding modifiers and arguments to complete the instruction.
+You can code using this Forth-Assembler using the real Z80 instructions but sometime _compressing_ or _adding_ modifiers and arguments to complete the instruction.
 
 For example:
 
-    LD  B, C        -->   LD      B'|   C|       ( ' means destination registrer)
+    LD  B, C        -->   LD      B'|   C|       ( ' means destination registrer )
     ADD A, B        -->   ADDA     B|
     LD  (nnnn), HL  -->   LD()HL   nnnn NN,
     LD  (BC), A     -->   LD(X)A  BC|
-    ADD A,n         -->   ADDN     n    N,       ( N means immediate value)
-    LD  BC, nnnn    -->   LDX     BC|   nnnn NN, ( X means register pair)
+    ADD A,n         -->   ADDN     n    N,       ( N means immediate value )
+    LD  BC, nnnn    -->   LDX     BC|   nnnn NN, ( X means register pair )
     OUT (p), A      -->   OUTA     n    P,
     IN  (C), D      -->   IN(C)
     JP Z aaaa       -->   JPF  ZR| Y|  aaaa AA,  ( F means "flag" jump )
-                                                 ( ZR| is zero-flag and Y| is true)
+                                                 ( ZR| is zero-flag and Y| is true )
     SBC HL, BC      -->   SBCHL   BC|
     LDIR            -->   LDIR                
     BIT 3, B        -->   BIT      3|   B| 
