@@ -29,7 +29,7 @@ For example:
     ADD A,n         -->   ADDN     n    N,       ( N means immediate value )
     LD  BC, nnnn    -->   LDX     BC|   nnnn NN, 
     OUT (p), A      -->   OUTA     n    P,
-    IN  (C), D      -->   IN(C)    D|
+    IN  (C), D      -->   IN(C)   D'|
     JP Z aaaa       -->   JPF  ZR| Y|  aaaa AA,  ( F means "flag" jump )
                                                  ( ZR| is zero-flag and Y| is true )
     SBC HL, BC      -->   SBCHL   BC|
