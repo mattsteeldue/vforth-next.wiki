@@ -40,6 +40,6 @@ late-compilation words to fix everything but then relaxing some of the syntax
 check that the Albert's core provided.
 
 Z80N extensions are all ED-prefixed, so I followed the same path
-introducing a new _COMMAER_s to enforce a better syntax check.
+introducing a new _COMMAER_ to enforce a better syntax check.
 
     LH,        used by PUSHN to compile a big-endian argument
