@@ -32,12 +32,12 @@ For example:
     IN  (C), D      -->   IN(C)   D'|
     JP Z aaaa       -->   JPF  ZR| Y|  aaaa AA,  ( F means "flag" jump )
                                                  ( ZR| is zero-flag and Y| is true )
+    EX  DE, HL      -->   EXDEHL
     SBC HL, BC      -->   SBCHL   BC|
     LDIR            -->   LDIR                
     BIT 3, B        -->   BIT      3|   B| 
     LD IX, nn       -->   LDX     IX|   nnnn NN,  
-    EX  DE, IY      -->   EXDEIY
-    
+    LD (IX+d), n    -->   LDN    (IY+ d )|  n  N,                
 Using this nice Forth-Assembler I almost succeed to cross-compile my Forth to be able to improve it easily.
 
 
@@ -49,15 +49,9 @@ This version supports 64-columns display system nicely blending Ron Seniscal's S
 
 In 2013, i thought that only this version deserved a publication since it had some good library utilities, such as LOCATE to search a a word definition within the cartridge or SEARCH-ALL blocks for generic  string search.
 
-Another nice feature is the capability to write an external source code to be fed into the Spectrum Emulator via RS-232 interface (WinZ80 or Z80 v.3 can do that).
+Another nice feature is the capability to use an external text code source to be fed via RS-232 interface (WinZ80 or Z80 v.3 can do that) into the Spectrum Emulator. That allowed me to begin to code using external editors, since until then everything had to be coded only using the Emulator and the simpliest line editor available in a Forth system. This editor is always there in Screens 10-19. So, in Summer 2013 then, I re-wrote the entire Forth using a peculiar technique: From BASIC, I OPEN# the channel #3 at the serial-port, so a read/write a channel is opened and I could read from serial-port to LOAD source into vocabulary. 
 
-This allowed me to begin to code using external editors, since until then everything had to be coded only using the Emulator and the simpliest line editor available in a Forth system. This editor is always there in Screens 10-19.
-
-In Summer 2013 then, I re-wrote the entire Forth using a peculiar technique: From BASIC, I redirect the channel #3 to the serial-port, so a read/write
-channel is opened. I simply SELECT the channel and I can redirect any
-output to serial-port instead of screen.
-
-Reading from serial-port to LOAD source into vocabulary was the next step. So, I coded the RSLOAD word (see block 80-82) to load source directly from real PC file, using professional text editors. With many emulators, you can plug the file to the emulated serial-port, so the game is done.
+In the latest version i included this feature: if you LOAD from a _negative block number_ this means you want to read from the OPEN# stream with the same number without the sing; e.g.  -11 LOAD  means  LOAD from __OPEN# 11__ stream.
 
 
 
