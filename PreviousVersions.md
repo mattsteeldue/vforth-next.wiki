@@ -25,11 +25,11 @@ For example:
     LD  B, C        -->   LD      B'|   C|       ( ' means destination registrer )
     ADD A, B        -->   ADDA     B|
     LD  (nnnn), HL  -->   LD()HL   nnnn NN,
-    LD  (BC), A     -->   LD(X)A  BC|
+    LD  (BC), A     -->   LD(X)A  BC|            ( X means register pair )
     ADD A,n         -->   ADDN     n    N,       ( N means immediate value )
-    LD  BC, nnnn    -->   LDX     BC|   nnnn NN, ( X means register pair )
+    LD  BC, nnnn    -->   LDX     BC|   nnnn NN, 
     OUT (p), A      -->   OUTA     n    P,
-    IN  (C), D      -->   IN(C)
+    IN  (C), D      -->   IN(C)    D|
     JP Z aaaa       -->   JPF  ZR| Y|  aaaa AA,  ( F means "flag" jump )
                                                  ( ZR| is zero-flag and Y| is true )
     SBC HL, BC      -->   SBCHL   BC|
