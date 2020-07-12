@@ -10,7 +10,8 @@ In this implementation the  disk-access  __R/W__  word uses three NEXTZXOS API, 
 
 ## LOAD from large source file
 Large source file can be OPEN# from Basic and made available to LOAD from within Forth System, but using the _negative_ steram number. E.g. you can give  
-    OPEN # 12,"src/chomp.f"   
-from BASIC
+    ``OPEN # 12,"src/chomp.f"   
+from BASIC an then use such file as a code-source giving
+    ``-12 LOAD 
 
 
