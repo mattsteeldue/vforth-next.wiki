@@ -1,28 +1,29 @@
 # Next Forth features
 
-This is a FIG-Forth implementation for Z80 with Next Extension. It is greatly influenced by Oasis's White Lightning, but the  ``BLOCK`` facility is from my own work. Many parts come from ideas I read from "Il Forth in pratica - D.Toppen - 1985 - McGraw-Hill" ("Forth: An Application Approach - D.Toppen - 1985"). Credits and thanks also must go to Marcos Cruz (programandala.net).
+This is a FIG-Forth implementation for Z80 with Next Extension. 
+The core is built by compiling a single Forth source-file producing a less than 8K Bytes length binary. For historical reasons, this Forth is greatly influenced by Oasis's White Lightning, but many parts come from ideas I read in in ad old book "_Forth: An Application Approach_ - D.Toppen - __1985 - McGraw-Hill__" (Italian translation "_Il Forth in pratica_ - D.Toppen - __1985 - McGraw-Hill__" ). Credits and thanks also must go to Marcos Cruz (programandala.net) who is the first person that appreciated my ZX-Microdrive version of this Forth.
 
 
-## Small core
-The Forth core is less than 8K Bytes in length: you can give ``HERE 0 +ORIGIN - .`` to verify it. The built in __BLOCK facility__ provides access to a library you can use for your development.  At any moment, you can ``LOAD`` any part of that library and you can modify or improve it.
+## Screen / BLOCK facility
+The  __BLOCK__ disk access is completely my own work. In this implementation the disk-access  ``R/W``  word uses three NEXTZXOS API, namely DOS_SET_POSITION ($0136), DOS_READ ($0112) and DOS_WRITE ($0115). All read'n'write BLOCK operations involve _the file_ attached on stream # 4 via standard Basic (NextBASIC) OPEN#4 / CLOSE#4 statement. Also, it seems that this must be the _first OPEN#_ stream (other than the Next system's ones). This is a dependency I plan to remove some day. 
+
+This release comes with a 8 MBytes file that is the straight concatenation of all Screens/BLOCKS. Because of ZX-Microdrive version legacy, each Screen/BLOCK is 512 Bytes in length; also the first 254 BLOCKs are _almost completely_ used by utilities and library-tools I collected or coded in these years; most of them are described in these pages. 
+
+In this implementation too, a __Screen__ is formed by a single __BLOCK__: A Screen can be LOADed by ``LOAD`` using a _positive ingeger number_ to refer to the Screen and at any time, you can ``LOAD`` any part of that library and you can modify or improve it using the Line-Editor shown here below.
 
 
 ## AUTOEXEC facility
-At the very first COLD startup, the word  ``AUTOEXEC`` is invoked and that in turn does a ``1 LOAD`` Forth execution. In this implementation, it eventually loads some useful utilities as __Line-Editor__ (10), __Case-Of structure__ (17) and the __Debugger__ (20). You are allowed to modify the content of block 1 to do whatever you wish
+At the very first ``COLD`` startup, the word  ``AUTOEXEC`` is invoked and that in turn does a ``1 LOAD`` execution. In this implementation, it eventually loads some useful utilities such as the __Line-Editor__ (``10 LOAD``), the __Case-Of structure__ (``17 LOAD``) and the __Debugger__ (``20 LOAD``). You are also allowed to modify the content of Screen# 1.
 
-
-## BLOCK facility
-In this implementation the  disk-access  __R/W__  word uses three NEXTZXOS API, namely DOS_SET_POSITION ($0136), DOS_READ ($0112) and DOS_WRITE ($0115). All read-write BLOCK's operations involve _the_ file attached on stream 4 via standard  NextBASIC OPEN#4 / CLOSE#4 commands. Also, it seems that #4 must be the _first OPEN#_ stream other than the Next system's ones. This is a legacy dependency I plan to remove some day. 
-Anyway, this release comes with a file that keeps all blocks within a single large (16 MBytes) text/binary file: It simply is the straight concatenation of all available Screens/Blocks.
-For historic reasons the first 254 blocks are already almost completely used by utilities and library tools I coded in many years and that are mostly described in this pace.
+Once the first ``AUTOEXEC`` is executed it won't be executed again in the subsequent ``COLD`` or ``WARM`` start. But, you can execute it giving directly ``AUTOEXEC``. 
 
 
 ## LOAD from large source file
-Large source file can be ``OPEN#`` from Basic and made available to ``LOAD`` from within Forth System, but using the _negative_ steram number. E.g. you can give   ``OPEN # 12,"src/chomp.f"   `` from BASIC an then use such file as a code-source loading the block "minus 12" i.e. ``-12 LOAD `` . Everything loaded in such way is also echoed to video via normal  ``EMIT``, so this kind of LOADing is slower than Screen/Block LOADing.
+Large source file can be ``OPEN#`` from Basic and made available to ``LOAD`` from within the Forth System using the _negative_ stream number instead of a positive . E.g. you can give   ``OPEN # 12,"src/chomp.f"   `` from BASIC an then use such file as a code-source loading the block "minus 12" i.e. ``-12 LOAD `` . For debugging purposes, the code LOADed this way is also echoed to video via normal  ``EMIT``, so this kind of LOADing is slower than Screen/Block LOADing. Future enhancement should show only the erroneous line of code, the same way  ``WHERE`` works now while LOADing normal Screens.
 
 
 ## Line-Editor
-Screens/Blocks 10-15 provide a tiny _line oriented editor_ that can be used to explore and modify any BLOCK once you made it the _current one_ using the  ``LIST`` command. For example, you can give ``1000 LIST`` to show at video the content of Block/Screen# 1000. The line-editor itself is formed by a group of half-a-dozen words. See the dedicated Wiki-page for details.
+Screens# 10-15 provide a tiny _Line Oriented Editor_ that can be used modify any Screen once you made it the _Current Screen_ using the  ``LIST`` word. For example, you can give ``1000 LIST`` to display the content of Screen# 1000. The Line-Editor itself is formed by a group of half-a-dozen words. See the dedicated Wiki-page for details.
 
 
 ## Debugger
@@ -30,14 +31,17 @@ Screens/Blocks 20-25 provide the simple debug word  ``SEE`` to inspect a word: i
 
 
 ## Assembler vocabulary facility
-Screens/Blocks 100-162 provide a complete __Z80N-Assembler__ that uses a peculiar post-fix notation close enough to the real Z80 Assembly you usually are familiar with.
-I used it to __build and rebuild__ this Forth system for years. 
-Lately, I also added the [Z80-Next extension opcodes](Assembler-reference).
+Screens 100-162 provide a quite complete __Z80-Assembler__ with __Z80N extensions__. It uses a peculiar post-fix notation close enough to the real Z80 Assembly you usually are familiar with. I used this ``ASSEMBLER`` to __rebuild__ this Forth system since years. 
+Lately, I also added the __[Z80-Next extension](Assembler-reference)__ opcodes at Screen# 160.
 See the [dedicated Assembler Wiki-page](Assembler)  for details.
 
 
 ## MMU memory management unit
-This implementation provides a way to use the 8K RAM bank at address E000-FFFF (MMU7) as a _heap memory_ access facility. There are some screens still working in progress that provide the words that introduce the concept of _FAR address_ to automatically switch to the right bank and calculate the right offset from E000 onward.
+This implementation provides a first experimental way to use the top 8K RAM bank at address E000-FFFF (MMU7) as a _heap memory_ access facility. There are some screens still working in progress that provide the words that introduce the concept of _FAR address_ to automatically switch to the right bank and calculate the right offset from E000 onward.
+
+This is a work-in-progress I am storing in Screens 300 - 320.
+
+
 
 
 
