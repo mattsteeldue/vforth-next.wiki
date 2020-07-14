@@ -1,7 +1,7 @@
 # Next Forth features
 
 This is a FIG-Forth implementation for Z80 with Next Extension. 
-The core is built by compiling a single Forth source-file producing a less than 8K Bytes length binary. For historical reasons, this Forth is greatly influenced by Oasis's White Lightning, but many parts come from ideas I read in in ad old book "_Forth: An Application Approach_ - D.Toppen - __1985 - McGraw-Hill__" (Italian translation "_Il Forth in pratica_ - D.Toppen - __1985 - McGraw-Hill__" ). Credits and thanks also must go to Marcos Cruz (programandala.net) who is the first person that appreciated my ZX-Microdrive version of this Forth.
+The core is built by compiling a single Forth source-file producing a less than 8K Bytes length binary. For historical reasons, this Forth is greatly influenced by Oasis's White Lightning, but many parts come from ideas I read in in ad old book "_Forth: An Application Approach_ - D.Toppen - __1985 - McGraw-Hill__" (Italian translation "_Il Forth in pratica_ - D.Toppen - __1985 - McGraw-Hill__" ). Credits and thanks also must go to Marcos Cruz (programandala.net) the first person who appreciated my ZX-Microdrive version of this Forth.
 
 
 ## Screen / BLOCK facility
