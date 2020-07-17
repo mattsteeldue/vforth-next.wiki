@@ -1,1 +1,1 @@
-Forth-Next - a Sinclair ZX Spectrum Next Forth
+vForth-Next - a Sinclair ZX Spectrum Next Forth
