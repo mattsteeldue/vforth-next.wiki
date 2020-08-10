@@ -141,7 +141,7 @@ You can use   (IY+   operand wherever you can use   (IX+   operand.
     MUL                                     MUL                        
     NEG                                     NEG                        
     NEXTREGA  r  P,                         NEXTREG r,A              
-    NEXTREG   r  P,  n  V,                  NEXTREG r,n             
+    NEXTREG   r  P,  n  N,                  NEXTREG r,n             
     NOP                                     NOP                        
     OR       (HL)|                          OR (HL)                    
     OR   (IY+ d )|                          OR (IXY+d)                 
