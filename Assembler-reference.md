@@ -143,10 +143,10 @@ You can use   (IY+   operand wherever you can use   (IX+   operand.
     NEXTREGA  r  P,                         NEXTREG r,A              
     NEXTREG   r  P,  n  N,                  NEXTREG r,n             
     NOP                                     NOP                        
-    OR       (HL)|                          OR (HL)                    
-    OR   (IY+ d )|                          OR (IXY+d)                 
+    ORA      (HL)|                          OR (HL)                    
+    ORA  (IY+ d )|                          OR (IXY+d)                 
     ORN         n    N,                     OR n                       
-    OR          r|                          OR r                       
+    ORA         r|                          OR r                       
     OTDR                                    OTDR                       
     OTIR                                    OTIR                       
     OUT(C)  (HL)'|                          OUT (c),0                  
