@@ -22,6 +22,6 @@ This is a quick reference of involved memory areas and words that work on them.
     |  Input       |  Parsing   |         |      Edit      |         |          |
     |  Buffer      | Operation  |         |    Operation   |         |          |
     |    TIB       |   TEXT --> |   PAD   | <-- H  RE  --> |  BLOCK  | <-- E    |
-    |              |   TEXT --> |         | <-- D  INS --> |         | <-- S    |
+    |              |        --> |         | <-- D  INS --> |         | <-- S    |
 
 
