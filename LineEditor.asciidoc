@@ -11,8 +11,8 @@ To write a line from scratch, you can use  P  to “put” the following text to
     0 P \ One thousand screens
     L
 
-This sequence selects Screen#1000 and put a text “One thousand screens” on the first line of it. The word  L  repeat the LIST of current screen.
-To move or copy a line around, you can use  H  to “hold in PAD” a given line on current screen, you can change Screen if you wish, then you can complete this copy-and-paste operation with INS  to “insert” or  RE  to “replace” the line you copied in advance with  H. None of above words, but H, modify PAD content, so you can repeat the operation. There is also a way to cut-and-paste a line using D to “delete and copy to PAD” instead of H.
+This sequence selects Screen#1000 and put a text “One thousand screens” on the first line of it. The word  L  repeats LIST on current screen.
+To move or copy a line around, you can use  H  to “hold in PAD” a given line of current screen, after that you can change Screen if you wish, then you can complete this copy-and-paste operation with INS  to “insert” or  RE  to “replace” the line you copied in advance with  H. None of above words, but H, modify PAD content, so you can repeat the “paste” operation. There is also a way to cut-and-paste a line using D to “delete and copy to PAD” instead of H.
 
 This is a quick reference of involved memory areas and words that work on them.
 
