@@ -1,0 +1,27 @@
+# Line Editor
+
+The following definitions are available after you give  10 LOAD.
+Line Editor is formed by a dozen words that can operate on a single line of a given Screen and help inspect things around.
+An edit session normally starts with a LIST on the desired Screen, this sets SCR user variable to the Screen passed. LIST is a word available in the “core” dictionary. To clear a Screen I foreseen a BCLEAR word, but I left it commented in Screen# 13 for now; instead I usually use BCOPY from an actually empty Screen.
+The word FLUSH flushes to disk any modification you’ve done on any Screen. Beware, a Screen is rewritten to disk as soon as the BUFFERS that contain it are modified. To save space, this implementation has only three BUFFERS.
+EMPTY-BUFFERS is another vital word: it empties all buffers. It is very useful if you mistakenly overwrite or spoil a Screen during an edit operation, with it, you have the chance to “rollback” the things before the anything is written to disk.
+To write a line from scratch, you can use  P  to “put” the following text to the given line on current screen. For example:
+
+    1000 LIST 
+    0 P \ One thousand screens
+    L
+
+This sequence selects Screen#1000 and put a text “One thousand screens” on the first line of it. The word  L  repeat the LIST of current screen.
+To move or copy a line around, you can use  H  to “hold in PAD” a given line on current screen, you can change Screen if you wish, then you can complete this copy-and-paste operation with INS  to “insert” or  RE  to “replace” the line you copied in advance with  H. None of above words, but H, modify PAD content, so you can repeat the operation. There is also a way to cut-and-paste a line using D to “delete and copy to PAD” instead of H.
+
+This is a quick reference of involved memory areas and words that work on them.
+
+
+***
+
+    |  Input       |  Parsing   |         |      Edit      |         |          |
+    |  Buffer      | Operation  |         |    Operation   |         |          |
+    |    TIB       |   TEXT --> |   PAD   | <-- H  RE  --> |  BLOCK  | <-- E    |
+    |              |   TEXT --> |         | <-- D  INS --> |         | <-- S    |
+
+
