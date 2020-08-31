@@ -6,7 +6,7 @@ Line Editor is formed by a dozen words that can operate on a single line of a gi
 
 An edit session normally starts with a LIST on the desired Screen, this sets SCR user variable to the passed Screen number. LIST is a word already available in the “core” dictionary. To clear a Screen I foreseen a BCLEAR word, but I left it commented in Screen# 13 for now, deeming it too dangerous for my tastes; instead I usually use BCOPY from an actually empty **Screen**.
 
-The word FLUSH flushes to disk any modification you’ve done on any **Screen**. Beware, a Screen is re-written to disk as soon as the BUFFERs containing it are modified. This implementation provides seven BUFFERs: This should be enough to operate on three **Screens** (two BLOCKs each) allowing one more BUFFER for a possibly "error message" BLOCK to be fetched from disk.
+The word FLUSH flushes to disk any modification you’ve done on any **Screen**. Beware, a modified Screen's BLOCK is re-written to disk as soon as the BUFFER containing it are requested by another **Screen**. This implementation provides seven BUFFERs: This should be enough to operate on three **Screens** (two BLOCKs each) allowing one more BUFFER for a possibly "error message" BLOCK to be fetched from disk.
 
 EMPTY-BUFFERS is another vital word: it empties all buffers. It is very useful if you mistakenly overwrite or spoil a Screen during an edit operation, with it, you have the chance to “rollback” the things before the anything is written to disk.
 
