@@ -28,7 +28,7 @@ it will print
     OVER + SWAP (?DO) 12 I C@ EMIT (LOOP) -8 
 
 
-The first line shows TYPE’s NFA (7159h in this case) followed by 84h, the counter byte, that indicates a 4-bytes length word name. The second line is TYPE’s LFA (715Eh) where is a pointer to COUNT’s NFA, that is the previous word defined in the dictionary. The third line is TYPE’s CFA: this is a pointer to the ;CODE machine code of : that it’s the entry-point of every “co-lon-definition”. The fourth line represents the PFA and is somehow the _de-compilation_ of the above definition.
+The first line shows TYPE’s NFA (7159h in this case) followed by 84h, the counter byte, that indicates a 4-bytes length word name. The second line is TYPE’s LFA (715Eh) where is a pointer to COUNT’s NFA, that is the previous word defined in the dictionary. The third line is TYPE’s CFA: this is a pointer to the ;CODE machine code of : that it’s the entry-point of every “colon-definition”. The fourth line represents the PFA and is somehow the _de-compilation_ of the above definition.
 
 Another example: the word NIP isn’t a colon-definition, instead it is coded directly in machine-code using the ASSEMBLER vocabulary available on Screens 100-160,  as follow:
 
