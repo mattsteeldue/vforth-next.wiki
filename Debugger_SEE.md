@@ -53,7 +53,7 @@ it will print
 
 
 In this case, since NIP is not a colon-definition, the PFA part is just a DUMP call you can stop at any time using [BREAK].
-Again, the first line shows NIP’s CFA (69DEh in this case) followed by 83h, the counter byte, that indicates a 3-bytes length word name. The second line is NIP’s LFA (69E4h) that is a pointer to DROP’s NFA, that is the previous word defined in the dictionary. The third line is NIP’s CFA that points to the following cell address 69E6h, that is NIP’s PFA where the small piece of machine-code lies. We should be able to see *E1* for _POP HL_, *E3* for _EX (SP),HL_ and C3 for JP to _Next inner interpreter_ address 6434h. 
+Again, the first line shows NIP’s NFA (69DEh in this case) followed by 83h, the counter byte, that indicates a 3-bytes length word name. The second line is NIP’s LFA (69E4h) that is a pointer to DROP’s NFA, that is the previous word defined in the dictionary. The third line is NIP’s CFA that points to the following cell address 69E6h, that is NIP’s PFA where the small piece of machine-code lies. We should be able to see *E1* for _POP HL_, *E3* for _EX (SP),HL_ and C3 for JP to _Next inner interpreter_ address 6434h. 
 
 The following bytes 84 45 55 are the beginning of the next word in dictionary (TUCK in this case).
 
