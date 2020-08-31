@@ -7,9 +7,9 @@ The core is built by compiling a single Forth source-file producing a less than 
 ## Screen / BLOCK facility
 The  __BLOCK__ disk access is completely my own work. In this implementation the disk-access  ``R/W``  word uses three NEXTZXOS API, namely DOS_SET_POSITION ($0136), DOS_READ ($0112) and DOS_WRITE ($0115). All read'n'write BLOCK operations involve _the file_ attached on stream # 4 via standard Basic (NextBASIC) OPEN#4 / CLOSE#4 statement. Also, it seems that this must be the _first OPEN#_ stream (other than the Next system's ones). This is a dependency I plan to remove some day. 
 
-This release comes with a 16 MBytes file that is the straight concatenation of all Screens/BLOCKS. Despite of ZX-Microdrive version's legacy, each Screen/BLOCK is now 1024 Bytes in length; also the first 400 Screens or so are _almost completely_ used by utilities and library-tools I collected or coded in these years; most of them are described in these pages. 
+This release comes with a 16 MBytes file that is the straight concatenation of all Screens/BLOCKS. Despite of ZX-Microdrive version's legacy, each **Screen** is now 1024 Bytes in length; also the first 400 Screens or so are _almost completely_ used by utilities and library-tools I collected or coded in these years; most of them are described in these pages. 
 
-In this implementation, a __Screen__ is formed by two __BLOCK__: A Screen can be LOADed by ``LOAD`` using a _positive integer number_ to refer to the Screen and at any time, you can ``LOAD`` any part of that library and you can modify or improve it using the Line-Editor shown here below.
+In this implementation, a __Screen__ is formed by two __BLOCKs__: A Screen can be LOADed by ``LOAD`` using a _positive integer number_ to refer to the Screen and at any time, you can ``LOAD`` any part of that library and you can modify or improve it using the Line-Editor shown here below.
 
 Also, this implementation provides seven BUFFERs where Screen's BLOCKs can be edited using [Line Editor Facility](LineEditor).
 
@@ -21,7 +21,7 @@ Once the first ``AUTOEXEC`` is executed it won't be executed again in the subseq
 
 
 ## LOAD from large source file
-Large source file can be ``OPEN#`` from Basic and made available to ``LOAD`` from within the Forth System using the _negative_ stream number instead of a positive . E.g. you can give   ``OPEN # 12,"src/chomp.f"   `` from BASIC an then use such file as a code-source loading the block "minus 12" i.e. ``-12 LOAD `` . For debugging purposes, the code LOADed this way is also echoed to video via normal  ``EMIT``, so this kind of LOADing is slower than Screen/Block LOADing. Future enhancement should show only the erroneous line of code, the same way  ``WHERE`` works now while LOADing normal Screens.
+Large source file can be ``OPEN#`` from Basic and made available to ``LOAD`` from within the Forth System using the _negative_ stream number instead of a positive . E.g. you can give   ``OPEN # 12,"src/chomp.f"   `` from BASIC an then use such file as a code-source loading the block "minus 12" i.e. ``-12 LOAD `` . For debugging purposes, the code LOADed this way is also echoed to video via normal  ``EMIT``, so this kind of LOADing is slower than Screen LOADing. Future enhancement should show only the erroneous line of code, the same way  ``WHERE`` works now while LOADing normal Screens.
 
 
 ## Output can be collected to file
@@ -33,7 +33,7 @@ Screens# 10-15 provide a tiny _Line Oriented Editor_ that can be used modify any
 
 
 ## Debugger
-Screens/Blocks 20-25 provide the simple debug word  ``SEE`` to inspect a word: if the word is a _colon definition_ SEE shows its peculiar addresses followed by the words used to define it. If the word is a _primitive_, i.e. a word define directly in Assembler, then a DUMP of the first 64 bytes is displayed. See the dedicated Wiki-page for details.
+Screens 20-25 provide the simple debug word  ``SEE`` to inspect a word: if the word is a _colon definition_ SEE shows its peculiar addresses followed by the words used to define it. If the word is a _primitive_, i.e. a word define directly in Assembler, then a DUMP of the first 64 bytes is displayed. See the dedicated Wiki-page for details.
 
 
 ## Assembler vocabulary facility
