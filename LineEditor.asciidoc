@@ -33,7 +33,7 @@ This is a quick reference of involved memory areas and words that work on them.
 
 
 
-``-MOVE		a  n		---)``
+``-MOVE	(	a  n		--- )``
 “Line move”. It moves a line, C/L bytes length, from address  a  to the line  n  of current screen, then it does an UPDATE.
 Current screen is the one kept by  SCR. 
 
