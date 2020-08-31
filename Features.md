@@ -7,9 +7,11 @@ The core is built by compiling a single Forth source-file producing a less than 
 ## Screen / BLOCK facility
 The  __BLOCK__ disk access is completely my own work. In this implementation the disk-access  ``R/W``  word uses three NEXTZXOS API, namely DOS_SET_POSITION ($0136), DOS_READ ($0112) and DOS_WRITE ($0115). All read'n'write BLOCK operations involve _the file_ attached on stream # 4 via standard Basic (NextBASIC) OPEN#4 / CLOSE#4 statement. Also, it seems that this must be the _first OPEN#_ stream (other than the Next system's ones). This is a dependency I plan to remove some day. 
 
-This release comes with a 8 MBytes file that is the straight concatenation of all Screens/BLOCKS. Because of ZX-Microdrive version legacy, each Screen/BLOCK is 512 Bytes in length; also the first 254 BLOCKs are _almost completely_ used by utilities and library-tools I collected or coded in these years; most of them are described in these pages. 
+This release comes with a 16 MBytes file that is the straight concatenation of all Screens/BLOCKS. Despite of ZX-Microdrive version's legacy, each Screen/BLOCK is now 1024 Bytes in length; also the first 400 Screens or so are _almost completely_ used by utilities and library-tools I collected or coded in these years; most of them are described in these pages. 
 
-In this implementation too, a __Screen__ is formed by a single __BLOCK__: A Screen can be LOADed by ``LOAD`` using a _positive ingeger number_ to refer to the Screen and at any time, you can ``LOAD`` any part of that library and you can modify or improve it using the Line-Editor shown here below.
+In this implementation, a __Screen__ is formed by two __BLOCK__: A Screen can be LOADed by ``LOAD`` using a _positive integer number_ to refer to the Screen and at any time, you can ``LOAD`` any part of that library and you can modify or improve it using the Line-Editor shown here below.
+
+Also, this implementation provides seven BUFFERs where Screen's BLOCKs can be edited using [Line Editor Facility](LineEditor).
 
 
 ## AUTOEXEC facility
