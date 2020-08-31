@@ -33,77 +33,77 @@ This is a quick reference of involved memory areas and words that work on them.
 
 
 
--MOVE		a  n		---
+``-MOVE		a  n		---``
 “Line move”. It moves a line, C/L bytes length, from address  a  to the line  n  of current screen, then it does an UPDATE.
 Current screen is the one kept by  SCR. 
 
 
-B					---	
+``B				---	``
 “Back” one Screen. This word set to previous Screen by decreasing SCR and prints it using LIST.
 
 
-D			n		---	
+``D		n		---	``
 “Delete” a row. It deletes line n  of current screen (the one indicated by SCR), the following lines are moved up and the last one will be blanked. D executes H so that it can be followed by an  INS  to perform a line move.
 
 
-BCOPY		n1  n2	---	
+``BCOPY		n1  n2	---	``
 “Block-Copy” utility that copies Screen n1 to Screen n2. SCR will contain n2.
 
 
-E			n		---	
+``E		n		---	``
 “Erase” a row. This word fills line n with spaces. It does UPDATE.
 
 
-H			n		---	
+``H		n		---	``
 “Hold” a row in PAD. This word put line n of current Screen to PAD without altering the block on disk. Current Screen is the one kept in SCR. 
 
 
-INS			n		---	
+``INS			n		---	``
 “Insert” from PAD. This word inserts line n using text in PAD. The original line n and the following ones are moved down and the last is lost.
  
 
-INVV					---	
+``INVV					---	``
 “Inverse video”. It enables Inverse-Video attribute mode. See also TRUV.
 
 
-L		 			---	
+``L		 			---	``
 “List” current Screen. This word does  SCR @ LIST. 
 
 
-LINE			n		---	a	
+``LINE			n		---	a	``
 It leave the address  a  of line  n  of current screen, the one kept in SCR. Such a screen is currently held in a buffer.
 
 
-N					---	
+``N					---	``
 “Next” Screen. This word sets to next Screen by increasing SCR and prints it using LIST.
 
 
-P			n		---	
+``P			n		---	``
 “Put” a line. This word accepts the following text (delimited by a tilde character ~) as the text of line n of current Screen. Text is taken from TIB and sent to the current Screen
 
 
-RE			n		---
+``RE			n		---``
 “Replace”. This word takes text currently in PAD  and put it to line n. 
 
 
-S			n		---	
+``S			n		---	``
 “Space” one row. This word frees line n moving the following lines down by one. The last line is lost
 
 
-ROOM					---	
+``ROOM					---	``
 This word shows the room available in the dictionary, that is the difference between SP@ and PAD. 
 
 
-TEXT			c		---
+``TEXT			c		---``
 This word accepts the following text and stores it to PAD. c is a text delimiter. TEXT does not go beyond a 0x00 [null] ASCII.
 
 
-TRUV					---
+``TRUV					---``
 “True video”. It disables Inverse-Video attribute mode. See also INVV.
 Questa definizione è disponibile solo dopo il caricamento del “Line Editor” tramite 10 LOAD.
 
 
-WHERE		n1  n2		---	
+``WHERE		n1  n2		---	``
 Usually executed after an error has been reported during a LOAD  session. Maybe, this word should be included in “core” dictionary. n1 is the value of IN and n2 the value of BLK as were left by ERROR.
 WHERE shows on screen the block number, the line number, the very same line highlighting in “inverse video” the word that caused the error.
 
