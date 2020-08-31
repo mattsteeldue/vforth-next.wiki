@@ -24,6 +24,10 @@ Once the first ``AUTOEXEC`` is executed it won't be executed again in the subseq
 Large source file can be ``OPEN#`` from Basic and made available to ``LOAD`` from within the Forth System using the _negative_ stream number instead of a positive . E.g. you can give   ``OPEN # 12,"src/chomp.f"   `` from BASIC an then use such file as a code-source loading the block "minus 12" i.e. ``-12 LOAD `` . For debugging purposes, the code LOADed this way is also echoed to video via normal  ``EMIT``, so this kind of LOADing is slower than Screen/Block LOADing. Future enhancement should show only the erroneous line of code, the same way  ``WHERE`` works now while LOADing normal Screens.
 
 
+## Output can be collected to file
+A standard  ``OPEN #13,"o>output.txt"``  is performed from Basic before entering Forth environment. It is possible to redirect any emitted output to "output.txt" file by selecting stream # 13. See Screen #252 for an example.
+
+
 ## Line-Editor
 Screens# 10-15 provide a tiny _Line Oriented Editor_ that can be used modify any Screen once you made it the _Current Screen_ using the  ``LIST`` word. For example, you can give ``1000 LIST`` to display the content of Screen# 1000. The Line-Editor itself is formed by a group of half-a-dozen words. See the dedicated Wiki-page for details.
 
