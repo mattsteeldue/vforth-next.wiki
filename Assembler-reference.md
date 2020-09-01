@@ -4,7 +4,7 @@ In this table:
 
     rr|      :  BC|   DE|   HL|   SP|  and in case  IX|   IY|   and   AF|   also 
      r|      :   B|    C|    D|    E|    H|    L|    A|   and    (HL)|    { source registers }
-    r'|      :  B'|   C'|   D'|   E'|   H'|   L'|   A'|   and   (HL)'|    { destination registers }
+    r'|      :  B'|   C'|   D'|   E'|   H'|   L'|   A'|   and   (HL)'|    { destination registers - NOT "alternate" }
      f|      :  NZ|    Z|   NC|   CY|   PO|   PE|    P|    M|   { flags used by JP, CALL and RET }
     f'|      : NZ'|   Z'|  NC'|  CY'|   { same as flags above but used by JR }
      b|      :   0|    1|    2|    3|    4|    5|    6|    7|
@@ -13,7 +13,7 @@ In this table:
      n       :   byte value (8 bits)
     nn       :   word value (16 bits)
     aa       :   address
-     r       :   register number
+     r       :   Next-register number
 
 
 
