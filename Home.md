@@ -1,9 +1,10 @@
 Welcome to the Next Forth wiki!
 
 ### HOW TO START
-Download the latest .zip file and extract the forth directory to Next's SD.
-Launch using C:/forth/forth15_loader.bas
-To quit to Basic give: BYE
+1. Download the latest .zip file from https://github.com/mattsteeldue/vforth-next/tree/master/download 
+2. Extract the forth directory to Next's SD.
+3. Launch using C:/forth/forth15_loader.bas
+4. To quit to Basic give: BYE
 
 
 ### Content
