@@ -1,8 +1,9 @@
 # Main Features
 
 This is a FIG-Forth implementation for Z80 with Next Extension. 
-The core is built by compiling a single Forth source-file producing a less than 8K Bytes length binary. For historical reasons, this Forth is greatly influenced by Oasis's White Lightning, but many parts come from ideas I read in in ad old book "_Forth: An Application Approach_ - D.Toppen - __1985 - McGraw-Hill__" (Italian translation "_Il Forth in pratica_ - D.Toppen - __1985 - McGraw-Hill__" ). Credits and thanks also must go to Marcos Cruz (programandala.net) the first person who appreciated my ZX-Microdrive version of this Forth.
+The core is built by compiling a single Forth source-file producing a less than 8K Bytes length binary. For historical reasons, this Forth is greatly influenced by Oasis's White Lightning, but many parts come from ideas I read in in ad old book "_Forth: An Application Approach_ - D.Toppen - __1985 - McGraw-Hill__" (Italian translation "_Il Forth in pratica_ - D.Toppen - __1985 - McGraw-Hill__" ). Credits and thanks also must go to Marcos Cruz (programandala.net) the first person who appreciated my ZX-Microdrive version of this Forth 
 
+Also credits to Marcos Cruz's "Solo Forth" who gave me the idea of using IX register as NEXT address.
 
 ## Screen / BLOCK facility
 The  __BLOCK__ disk access is completely my own work. In this implementation the disk-access  ``R/W``  word uses three NEXTZXOS API, namely DOS_SET_POSITION ($0136), DOS_READ ($0112) and DOS_WRITE ($0115). All read'n'write BLOCK operations involve _the file_ attached on stream # 4 via standard Basic (NextBASIC) OPEN#4 / CLOSE#4 statement. Also, it seems that this must be the _first OPEN#_ stream (other than the Next system's ones). This is a dependency I plan to remove some day. 
@@ -43,9 +44,7 @@ See the [dedicated Assembler Wiki-page](Assembler)  for details.
 
 
 ## MMU memory management unit
-This implementation provides a first experimental way to use the top 8K RAM bank at address E000-FFFF (MMU7) as a _heap memory_ access facility. There are some screens still working in progress that provide the words that introduce the concept of _FAR address_ to automatically switch to the right bank and calculate the right offset from E000 onward.
-
-This is a work-in-progress I am storing in Screens 300 - 320.
+This implementation provides a first experimental way to use the top 8K RAM bank at address E000-FFFF (MMU7) as a _heap memory_ access facility. There are some screens still working in progress that provide the words that introduce the concept of _FAR address_ to automatically switch to the right bank and calculate the right offset from E000 onward. See Screen# 80-85.
 
 
 
