@@ -167,7 +167,7 @@ You can use   (IY+   operand wherever you can use   (IX+   operand.
     PUSH        rr|                         PUSH BC/DE/HL/AF           
     PUSHIX                                  PUSH IX                   
     PUSHIY                                  PUSH IY                   
-    PUSHN       nn   NN,                    PUSH nn                  
+    PUSHN       nn   LH,                    PUSH nn                  
     RES          b|     (HL)|               RES b, (HL)                 
     RES          b| (IY+ d )|               RES b, (IY+d)              
     RES          b|        r|               RES b, r                    
