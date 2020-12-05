@@ -7,7 +7,7 @@ In this table:
     r'|      :  B'|   C'|   D'|   E'|   H'|   L'|   A'|   and   (HL)'|    { destination registers - NOT "alternate" }
      f|      :  NZ|    Z|   NC|   CY|   PO|   PE|    P|    M|   { flags used by JP, CALL and RET }
     f'|      : NZ'|   Z'|  NC'|  CY'|   { same as flags above but used by JR }
-     b|      :   0|    1|    2|    3|    4|    5|    6|    7|
+     b|      :   0|    1|    2|    3|    4|    5|    6|    7|   { bit number used in SET/RES/BIT }
      a|      :  00|   08|   10|   18|   20|   28|   30|   38|
      d       :   byte displacement
      n       :   byte value (8 bits)
@@ -16,65 +16,64 @@ In this table:
      r       :   Next-register number
 
 
-
-You can use   (IY+   operand wherever you can use   (IX+   operand.
+In this list you can use   IX+d   operand wherever you can use   IY+d  operand.
 
 
 ***         
     FORTH ASSEMBLER                         Z80 MNEMONIC
 ***         
-    ADCA     (HL)|                          ADC A, (HL)                
-    ADCA (IY+ d )|                          ADC A, (IY+d)             
-    ADCN        n    N,                     ADC A, n                   
-    ADCA        r|                          ADC A, r                   
-    ADCHL      rr|                          ADC HL, BC/DE/HL/SP        
-    ADDA     (HL)|                          ADD A, (HL)                
-    ADDA (IY+ n )|                          ADD A, (IY+d)             
-    ADDA        n    N,                     ADD A, n                   
-    ADDA        r|                          ADD A, r                   
-    ADDHL      rr|                          ADD HL, BC/DE/HL/SP        
+    ADCA      (HL)|                         ADC A, (HL)                
+    ADCA  (IY+ d )|                         ADC A, (IY+d)             
+    ADCN         n    N,                    ADC A, n                   
+    ADCA         r|                         ADC A, r                   
+    ADCHL       rr|                         ADC HL, BC/DE/HL/SP        
+    ADDA      (HL)|                         ADD A, (HL)                
+    ADDA  (IY+ n )|                         ADD A, (IY+d)             
+    ADDA         n    N,                    ADD A, n                   
+    ADDA         r|                         ADD A, r                   
+    ADDHL       rr|                         ADD HL, BC/DE/HL/SP        
     ADDHL,A                                 ADD HL, A            
     ADDDE,A                                 ADD DE, A            
     ADDBC,A                                 ADD BC, A            
-    ADDHL,     nn   NN,                     ADD HL, nn         
-    ADDDE,     nn   NN,                     ADD DE, nn         
-    ADDBC,     nn   NN,                     ADD BC, nn         
-    ADDIY      rr|                          ADD IY, BC/DE/IY/SP      
-    ANDA     (HL)|                          AND (HL)                   
-    ANDA (IY+ n )|                          AND (IY+d)                
-    ANDA        n    N,                     AND n                      
-    ANDA        r|                          AND r                      
-    BIT         b|     (HL)|                BIT b, (HL)                 
-    BIT         b| (IY+ d )|                BIT b, (IY+d)              
-    BIT         b|        r|                BIT b, r                    
+    ADDHL,      nn   NN,                    ADD HL, nn         
+    ADDDE,      nn   NN,                    ADD DE, nn         
+    ADDBC,      nn   NN,                    ADD BC, nn         
+    ADDIX       rr|                         ADD IX, BC/DE/IX/SP      
+    ADDIY       rr|                         ADD IY, BC/DE/IY/SP      
+    ANDA      (HL)|                         AND (HL)                   
+    ANDA  (IY+ n )|                         AND (IY+d)                
+    ANDA         n    N,                    AND n                      
+    ANDA         r|                         AND r                      
+    BIT          b|     (HL)|               BIT b, (HL)                 
+    BIT          b| (IY+ d )|               BIT b, (IY+d)              
+    BIT          b|        r|               BIT b, r                    
     BRLCDE,B                                BRLC DE, B                  
     BSLADE,B                                BSLA DE, B                  
     BSRADE,B                                BSRA DE, B                  
     BSRFDE,B                                BSRF DE, B                  
     BSRLDE,B                                BSRL DE, B                  
-    CALLF       f|  aa   AA,                CALL Z/NZ/C/NC/PO/PE/P/M, aa
-    CALL            aa   AA,                CALL aa                    
+    CALLF        f|  aa   AA,               CALL Z/NZ/C/NC/PO/PE/P/M, aa
+    CALL             aa   AA,               CALL aa                    
     CCF                                     CCF                        
-    CPA      (HL)|                          CP (HL)                    
-    CPA  (IY+ n )|                          CP (IY+d)                 
-    CPA         n    N,                     CP n                       
-    CPA         r|                          CP r                       
+    CPA       (HL)|                         CP (HL)                    
+    CPA   (IY+ n )|                         CP (IY+d)                 
+    CPA          n    N,                    CP n                       
+    CPA          r|                         CP r                       
     CPD                                     CPD                        
     CPDR                                    CPDR                       
     CPI                                     CPI                        
     CPIR                                    CPIR                       
     CPL                                     CPL                        
     DAA                                     DAA                        
-    DEC     (HL)'|                          DEC (HL)                   
-    DEC  (IY+ d )|                          DEC (IY+d)                
-    DECX       rr|                          DEC BC/DE/HL/SP            
-    DECIX                                   DEC IX                   
-    DECIY                                   DEC IY                    
-    DEC        r'|                          DEC r                      
+    DEC      (HL)'|                         DEC (HL)                   
+    DEC  (IY'+ d )|                         DEC (IY+d)                
+    DECX        rr|                         DEC BC/DE/HL/SP/IX/IY            
+    DEC         r'|                         DEC r                      
     DI                                      DI                         
-    DJNZ        d    D,                     DJNZ d                     
+    DJNZ         d    D,                    DJNZ d                     
     EI                                      EI                         
     EX(SP)HL                                EX (SP), HL                
+    EX(SP)IX                                EX (SP), IX               
     EX(SP)IY                                EX (SP), IY               
     EXAFAF                                  EX AF, AF'                 
     EXDEHL                                  EX DE, HL                  
@@ -83,15 +82,13 @@ You can use   (IY+   operand wherever you can use   (IX+   operand.
     IM0                                     IM 0
     IM1                                     IM 1
     IM2                                     IM 2
-    IN(C)                                   IN (c)                     
-    INA         n    P,                     IN A, (n)                  
-    IN(C)      r'|                          IN r, (c)                  
-    INC     (HL)'|                          INC (HL)                   
-    INC  (IY+ d )|                          INC (IY+d)                
-    INCX       rr|                          INC BC/DE/HL/SP            
-    INCIX                                   INC IX                    
-    INCIY                                   INC IY                    
-    INC        r'|                          INC r                      
+    IN(C)    (HL)'|                         IN (c)                     
+    INA          n    P,                    IN A, (n)                  
+    IN(C)       r'|                         IN r, (c)                  
+    INC      (HL)'|                         INC (HL)                   
+    INC  (IY'+ d )|                         INC (IY+d)                
+    INCX        rr|                         INC BC/DE/HL/SP/IX/IY            
+    INC         r'|                         INC r                      
     IND                                     IND                        
     INDR                                    INDR                       
     INI                                     INI                        
@@ -100,36 +97,36 @@ You can use   (IY+   operand wherever you can use   (IX+   operand.
     JPHL                                    JP (HL)                    
     JPIX                                    JP (IX)  
     JPIY                                    JP (IY)  
-    JPF         f|  aa   AA,                JP Z/NZ/NC/C/PO/PE/P/M, aa 
-    JP              aa   AA,                JP aa                      
-    JRF        f'|    d    D,               JR C/NC/Z/NZ, d           
-    JR                d    D,               JR d                      
-    LD(X)A     rr|                          LD (BC/DE), A              
-    LD      (HL)'|         r|               LD (HL), n                 
-    LDN     (HL)'|    n    N,               LD (HL), r                  
-    LDN (IY+  d )|    n    N,               LD (IY+d), n              
-    LD(IY+    d )|         r|               LD (IY+d), r               
-    LD()A            aa   AA,               LD (nn), A                 
-    LD()X      rr|   nn   AA,               LD (nn), BC/DE/SP          
-    LD()IY           aa   AA,               LD (nn), IY               
-    LD()HL           aa   AA,               LD (nn), HL                
-    LDA(X)     rr|                          LD A, (BC/DE)              
-    LDA()            aa   AA,               LD A, (aa)                 
+    JPF          f|   aa   AA,              JP Z/NZ/NC/C/PO/PE/P/M, aa 
+    JP                aa   AA,              JP aa                      
+    JRF         f'|    d    D,              JR C/NC/Z/NZ, d           
+    JR                 d    D,              JR d                      
+    LD(X)A      rr|                         LD (BC/DE), A              
+    LD       (HL)'|         r|              LD (HL), n                 
+    LDN      (HL)'|    n    N,              LD (HL), r                  
+    LDN (IY'+ d  )|    n    N,              LD (IY+d), n              
+    LD(IY+     d )|         r|              LD (IY+d), r               
+    LD()A             aa   AA,              LD (nn), A                 
+    LD()X       rr|   nn   AA,              LD (nn), BC/DE/SP          
+    LD()IX            aa   AA,              LD (nn), IX               
+    LD()IY            aa   AA,              LD (nn), IY               
+    LD()HL            aa   AA,              LD (nn), HL                
+    LDA(X)      rr|                         LD A, (BC/DE)              
+    LDA()             aa   AA,              LD A, (aa)                 
     LDAI                                    LD A, I                    
     LDAR                                    LD A, R                    
-    LDX        rr|   nn   NN,               LD BC/DE/HL/SP, nn         
-    LDX()      rr|   nn   AA,               LD BC/DE/SP/IY, (aa)      
-    LDHL()           aa   AA,               LD HL, (aa)                
+    LDX         rr|   nn   NN,              LD BC/DE/HL/SP/IX/IY, nn         
+    LDX()       rr|   nn   AA,              LD BC/DE/HL/SP/IX/IY, (aa)      
+    LDHL()            aa   AA,              LD HL, (aa)                
     LDIA                                    LD I, A                    
-    LDX        IY|   nn   NN,               LD IY, nn                 
     LDRA                                    LD R, A                    
     LDSPHL                                  LD SP, HL                  
     LDSPIX                                  LD SP, IX                 
     LDSPIY                                  LD SP, IY                 
-    LD         r'|      (HL)|               LD r, (HL)                 
-    LD         r'|  (IY+ d )|               LD r, (IY+d)              
-    LD         r'|         r|               LD r, r'                   
-    LD         r'|    n    N,               LD r, n                     
+    LD          r'|      (HL)|              LD r, (HL)                 
+    LD          r'|  (IY+ d )|              LD r, (IY+d)              
+    LD          r'|         r|              LD r, r'                   
+    LDN         r'|    n    N,              LD r, n                     
     LDD                                     LDD                        
     LDDR                                    LDDR                       
     LDDRX                                   LDDRX                      
@@ -160,13 +157,8 @@ You can use   (IY+   operand wherever you can use   (IX+   operand.
     OUTINB                                  OUTINB                     
     PIXELAD                                 PIXELAD                    
     PIXELDN                                 PIXELDN                    
-    POP         AF|                         POP AF                     
-    POP         rr|                         POP BC/DE/HL               
-    POPIX                                   POP IX                    
-    POPIY                                   POP IY                    
-    PUSH        rr|                         PUSH BC/DE/HL/AF           
-    PUSHIX                                  PUSH IX                   
-    PUSHIY                                  PUSH IY                   
+    POP         rr|                         POP AF/BC/DE/HL/IX/IY               
+    PUSH        rr|                         PUSH AF/BC/DE/HL/IX/IY
     PUSHN       nn   LH,                    PUSH nn                  
     RES          b|     (HL)|               RES b, (HL)                 
     RES          b| (IY+ d )|               RES b, (IY+d)              
