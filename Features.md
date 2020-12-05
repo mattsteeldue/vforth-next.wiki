@@ -30,7 +30,7 @@ A standard  ``OPEN #13,"o>output.txt"``  is performed from Basic before entering
 
 
 ## Full-Screen-Editor
-Screens# 190-196 provide a nice full screen editor that works as a wrapper around the old _Line Oriented Editor_ that can be used modify any Screen once you made it the _Current Screen_ using the  ``LIST`` word. For example, you can give ``1000 LIST`` to display the content of Screen# 1000 abd then ``EDIT``  to directly edit it. The Line-Editor itself is formed by a group of half-a-dozen words. See the dedicated Wiki-page for details.
+Screens# 190-196 provide a nice full screen editor that works as a wrapper around the old _Line Oriented Editor_ that can be used modify any Screen once you made it the _Current Screen_ using the  ``LIST`` word. For example, you can give ``1000 LIST`` to display the content of Screen# 1000 and then ``EDIT``  to directly edit it. The Line-Editor itself is formed by a group of half-a-dozen words. See the dedicated Wiki-page for details.
 
 
 ## Debugger
