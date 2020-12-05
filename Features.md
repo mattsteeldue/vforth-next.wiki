@@ -6,7 +6,7 @@ The core is built by compiling a single Forth source-file producing a less than 
 Also credits to Marcos Cruz's "Solo Forth" who gave me the idea of using IX register as NEXT address.
 
 ## Screen / BLOCK facility
-The  __BLOCK__ disk access is completely my own work. In this implementation the disk-access  ``R/W``  word uses three NEXTZXOS API, namely DOS_SET_POSITION ($0136), DOS_READ ($0112) and DOS_WRITE ($0115). All read'n'write BLOCK operations involve _the file_ attached on stream # 4 via standard Basic (NextBASIC) OPEN#4 / CLOSE#4 statement. Also, it seems that this must be the _first OPEN#_ stream (other than the Next system's ones). This is a dependency I plan to remove some day. 
+The  __BLOCK__ disk access is completely my own work. In this implementation the disk-access  ``R/W``  word uses three NEXTZXOS API, namely DOS_SET_POSITION ($0136), DOS_READ ($0112) and DOS_WRITE ($0115). All read'n'write BLOCK operations involve _the file_ via suitable F_OPEN NEXTZXOS API.  
 
 This release comes with a 16 MBytes file that is the straight concatenation of all Screens/BLOCKS. Despite of ZX-Microdrive version's legacy, each **Screen** is now 1024 Bytes in length; also the first 400 Screens or so are _almost completely_ used by utilities and library-tools I collected or coded in these years; most of them are described in these pages. 
 
@@ -16,21 +16,21 @@ Also, this implementation provides seven BUFFERs where Screen's BLOCKs can be ed
 
 
 ## AUTOEXEC facility
-At the very first ``COLD`` startup, the word  ``AUTOEXEC`` is invoked and that in turn does a ``1 LOAD`` execution. In this implementation, it eventually loads some useful utilities such as the __Line-Editor__ (``10 LOAD``), the __Case-Of structure__ (``17 LOAD``) and the __Debugger__ (``20 LOAD``). You are also allowed to modify the content of Screen# 1.
+At the very first ``COLD`` startup, the word  ``AUTOEXEC`` is invoked and that in turn does a ``11 LOAD`` execution. In this implementation, it eventually loads some useful utilities such as the __Line-Editor__ (``90 LOAD``), the __Case-Of structure__ (``18 LOAD``), the __Debugger__ (``20 LOAD``) and __Full Screen Editor__ (``190 LOAD``), . You are also allowed to modify the content of Screen# 1.
 
 Once the first ``AUTOEXEC`` is executed it won't be executed again in the subsequent ``COLD`` or ``WARM`` start. But, you can execute it giving directly ``AUTOEXEC``. 
 
 
-## LOAD from large source file
-Large source file can be ``OPEN#`` from Basic and made available to ``LOAD`` from within the Forth System using the _negative_ stream number instead of a positive . E.g. you can give   ``OPEN # 12,"src/chomp.f"   `` from BASIC an then use such file as a code-source loading the block "minus 12" i.e. ``-12 LOAD `` . For debugging purposes, the code LOADed this way is also echoed to video via normal  ``EMIT``, so this kind of LOADing is slower than Screen LOADing. Future enhancement should show only the erroneous line of code, the same way  ``WHERE`` works now while LOADing normal Screens.
+## LOAD from any source file
+Source file can be included using INCLUDE Forth definition that can handle file of any length but line-length is limited to 512 bytes. Another working way is to  ``OPEN#`` from Basic to make available to ``LOAD`` from within the Forth System using the _negative_ stream number instead of a positive Screen number. E.g. you can give   ``OPEN # 12,"src/chomp.f"   `` from BASIC an then use such file as a code-source loading the block "minus 12" i.e. ``-12 LOAD `` . The LOADed code is not echoed to video anymore. 
 
 
 ## Output can be collected to file
 A standard  ``OPEN #13,"o>output.txt"``  is performed from Basic before entering Forth environment. It is possible to redirect any emitted output to "output.txt" file by selecting stream # 13. See Screen #252 for an example.
 
 
-## Line-Editor
-Screens# 10-15 provide a tiny _Line Oriented Editor_ that can be used modify any Screen once you made it the _Current Screen_ using the  ``LIST`` word. For example, you can give ``1000 LIST`` to display the content of Screen# 1000. The Line-Editor itself is formed by a group of half-a-dozen words. See the dedicated Wiki-page for details.
+## Full-Screen-Editor
+Screens# 190-196 provide a nice full screen editor that works as a wrapper around the old _Line Oriented Editor_ that can be used modify any Screen once you made it the _Current Screen_ using the  ``LIST`` word. For example, you can give ``1000 LIST`` to display the content of Screen# 1000 abd then ``EDIT``  to directly edit it. The Line-Editor itself is formed by a group of half-a-dozen words. See the dedicated Wiki-page for details.
 
 
 ## Debugger
