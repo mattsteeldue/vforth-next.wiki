@@ -2,8 +2,8 @@ Welcome to the Next Forth wiki!
 
 ### HOW TO START
 1. Download the latest .zip file from Project Download directory <https://github.com/mattsteeldue/vforth-next/tree/master/download>
-2. Copy from .zip file to Next's SD card the whole "forth" directory
-3. Forth System is loaded and activated by the Basic program C:/forth/forth15_loader.bas
+2. Copy from .zip file to Next's SD card the whole "vForth" directory to C:/tools/vForth
+3. Forth System is loaded and activated by the Basic program C:/tools/vForth/forth15_loader.bas
 
 ### HOW TO CONTINUE
 1. The loader CLEARs RAMTOP to 25343, says it is loading the CODE part, then allows 5 seconds to be stopped (if you need to).
