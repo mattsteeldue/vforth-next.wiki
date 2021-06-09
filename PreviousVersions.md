@@ -66,7 +66,7 @@ When Marcus Cruz wrote me in May 2015, this version was shelved since many years
 
 The aim here was to recompile the whole thing in Forth. I begun to use more decimal version numbers after 1.4, so I issued 1.41, 1.42, 1.421 and so on... Another step ahead was the will to port the Block system to work with MGT DiSCIPLE disk interface and these version were stable enough to deserve a proper site publication: (https://sites.google.com/view/vforth/vforth1413)
 
-This lead me to code the same way for the just delivered *ZX Spectrum Next*, so the latest version 1.413n - build 20200519 to complete the porting of Block system to the very last version of NEXTZXOS (https://sites.google.com/view/vforth/vforth1413).
+This lead me to code the same way for the just delivered *ZX Spectrum Next*, so the latest version 1.413n - build 20200519 to complete the porting of Block system to the very last version of NEXTZXOS (https://sites.google.com/view/vforth/vforth15-next).
 
 
 
