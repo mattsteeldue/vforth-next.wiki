@@ -8,7 +8,7 @@ My purpose was to make effective the use of the Microdrive within the Forth envi
 
 Sadly enough, I don't know when, the _compact-cassettes_ I thought were containing the Assembler source code were inadvertently overvritten... and the original source code lost. So this Forth is still now capable of great run but has no real source code. I already tryed a recovery effort in Summer 2000, but I was not yet satisfied of the results.
 
-During the years I improved the Microdrive version introducing a peculiar ASSEMBLER vocabulary. I also integrated a 64 columns display system. All this work produced some [versions you can fine here](PreviousVersions). Only recently, I ported to MGT DISCiPLE disk system within an emulator. 
+During the years I improved the Microdrive version introducing a peculiar ASSEMBLER vocabulary. I also integrated a 64 columns display system. All this work produced some [versions you can find here](PreviousVersions). Only recently, I ported to MGT DISCiPLE disk system within an emulator. 
 
 The last porting, and this effort is still working in progress, is to port everything to the new __Sinclair ZX Spectrum Next__.
 
