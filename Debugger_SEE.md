@@ -22,13 +22,19 @@ If you give
 
 it will print 
 
-    Nfa: 7159 84 
-    Lfa: 715E COUNT 
-    Cfa: 7160 6BB6
-    OVER + SWAP (?DO) 12 I C@ EMIT (LOOP) -8 
+    Nfa: E74A 84
+    Lfa: E74F 740 LEAVE
+    Cfa: 6F72 6A2C
+    BOUNDS (?DO) 12 I C@ EMIT (LOOP) -8 EXIT ok
 
-
-The first line shows TYPE’s NFA (7159h in this case) followed by 84h, the counter byte, that indicates a 4-bytes length word name. The second line is TYPE’s LFA (715Eh) where is a pointer to COUNT’s NFA, that is the previous word defined in the dictionary. The third line is TYPE’s CFA: this is a pointer to the ;CODE machine code of : that it’s the entry-point of every “colon-definition”. The fourth line represents the PFA and is somehow the _de-compilation_ of the above definition.
+The first line shows TYPE Name Field Address ($E74A) followed by $84 that is the counter byte of a 4-bytes length
+name. The counter byte always has the most significant bit set, that is $80 added to $04 giving $84.
+The second line is the Link Field Address ($E74F) which holds a heap-pointer $0740 to LEAVE’s NFA that in this case
+happens to be the previous definition in the dictionary.
+You will notice these two fields (NFA and LFA) are stored above address $E000 (i.e. MMU7) and they are effectively stored
+in one of the extended 8K-RAM pages.
+The third line is the Code Field Address ($6F72) that contains the actual machine code to be run which in this case is a
+“CALL” to the ENTER routine of every colon-definition, located at $6A2C.
 
 Another example: the word NIP isn’t a colon-definition, instead it is coded directly in machine-code using the ASSEMBLER vocabulary available on Screens 100-160,  as follow:
 
@@ -44,16 +50,40 @@ and if you give
 	SEE NIP
 it will print 
 
-    Nfa: 69DE 83 
-    Lfa: 69E2 DROP 
-    Cfa: 69E4 69E6 
-    69E6 E1E3C334 64845455 acC4d TU 
-    69EE 43CBDE69 F469E1D1 CK^itiaQ 
-    ... 
+    Nfa: E2F7 83
+    Lfa: E283 276 DROP
+    Cfa: 6915 DDE3
+    6915 E1 E3 DD E9 8E 02 E1 F1 ac]i aq 
 
 
-In this case, since NIP is not a colon-definition, the PFA part is just a DUMP call you can stop at any time using [BREAK].
-Again, the first line shows NIP’s NFA (69DEh in this case) followed by 83h, the counter byte, that indicates a 3-bytes length word name. The second line is NIP’s LFA (69E4h) that is a pointer to DROP’s NFA, that is the previous word defined in the dictionary. The third line is NIP’s CFA that points to the following cell address 69E6h, that is NIP’s PFA where the small piece of machine-code lies. We should be able to see *E1* for _POP HL_, *E3* for _EX (SP),HL_ and C3 for JP to _Next inner interpreter_ address 6434h. 
+In this case, since NIP is a low-level definition, the PFA part is shown as a hexadecimal DUMP that is it has no PFA part,
+but it's the real machine-code routine.
+Again, the first line shows NIP’s NFA ($E2F7 in this case) and $83, the counter byte, that indicates a 3-bytes length defi-
+nition name.
+The second line is NIP’s LFA ($E283) that contains a heap-pointer 0276 to DROP’s NFA, that is the previous definition
+in dictionary.
+The third line is NIP’s CFA ($6915) which content contains the machine-code routine itself.
+Examining the subsequent DUMP you should be able to locate E1 for POP HL, E3 for EX(SP),HL and DD E9 for
+JP(IX) to the inner interpreter address that is compiled by Next Assembler definition.
+The bytes that follows – 8E 02 E1 F1 – are the beginning of the subsequent definition compiled in dictionary (TUCK in
+this case).
 
-The following bytes 84 45 55 are the beginning of the next word in dictionary (TUCK in this case).
+
+Another example is the definition IF a colon-definition that compiles a conditional branching in the program flow,
+defined as follows:
+
+    : IF ( -- a 2 ) \ compile-time
+    COMPILE 0BRANCH
+    HERE 0 , 2
+    ;
+    IMMEDIATE
+
+with the following output:
+
+    Nfa: EBF5 C2
+    Lfa: EBF8 BEC BACK
+    Cfa: 7FEE 6A2C
+    COMPILE 0BRANCH HERE 0 , 2 EXIT ok
+
+In this case, since IF is an IMMEDIATE definition, the NFA length-byte is $C2 instead $82.
 
