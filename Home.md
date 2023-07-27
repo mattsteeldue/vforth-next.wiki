@@ -18,7 +18,7 @@ To re-enter Forth with a COLD start, you have to give interactively RUN 20 inste
 
 ### Wiki content
 
-* [DISCLAIMER](DISCLAIMER)
+* [MIT License](MIT-License)
 * [Forewords](Forewords)
 * [Previous versions](PreviousVersions)
 * [Next Forth main features](Features)
