@@ -1,32 +1,38 @@
 # Main Features
 
-This is a FIG-Forth implementation for Z80 with Next Extension. 
-The core is built by compiling a single Forth source-file producing a less than 10K Bytes length binary. For historical reasons, this Forth is greatly influenced by Oasis's White Lightning, but many parts come from ideas I read in in ad old book "_Forth: An Application Approach_ - D.Toppen - __1985 - McGraw-Hill__" (Italian translation "_Il Forth in pratica_ - D.Toppen - __1985 - McGraw-Hill__" ). Credits and thanks also must go to Marcos Cruz (programandala.net) the first person who appreciated my ZX-Microdrive version of this Forth 
+This is a _partly standardised_ FIG-Forth ported to the new **Sinclair ZX Spectrum Next** based on my previous work available [somewhere](https://sites.google.com/view/vforth/vforth1413) in The Internet. The main difference from previous _non-Next_ versions is that v-Forth can `INCLUDE` any source file via `NEED` _and_ uses a single dedicated file on SD to provide a Block/Screen persistency (instead of on ZX Microdrive cartridges or DISCiPLE disks). 
 
-Also credits to Marcos Cruz's "Solo Forth" who gave me the idea of using IX register as NEXT address.
+Though this is a well working piece of software, it's a “work-in-progress”, as there are many things to do to cope with all the new Sinclair ZX Spectrum Next's functionalities. 
+
+The core is now built using Visual Studio Code, but in the past -- up to 2022 -- it was built by compiling a single Forth source-file producing less than 10K Bytes length binary. For historical reasons, this Forth is greatly influenced by Oasis's White Lightning, but many parts come from many ideas I read in ad old book "_Forth: An Application Approach_ - D.Toppen - __1985 - McGraw-Hill__" (Italian translation "_Il Forth in pratica_ - D.Toppen - __1985 - McGraw-Hill__" ). Credits and thanks also must go to Marcos Cruz (programandala.net) the first person who appreciated my ZX-Microdrive version of this Forth. Also credits to Marcos Cruz's "Solo Forth" who gave me the idea of using IX register as NEXT address for instance.
+
 
 ## Screen / BLOCK facility
-The  __BLOCK__ disk access is completely my own work. In this implementation the disk-access  ``R/W``  word uses three NEXTZXOS API, namely DOS_SET_POSITION ($0136), DOS_READ ($0112) and DOS_WRITE ($0115). All read'n'write BLOCK operations involve _the file_ via suitable F_OPEN NEXTZXOS API.  
-
-This release comes with a 16 MBytes file that is the straight concatenation of all Screens/BLOCKS. Despite of ZX-Microdrive version's legacy, each **Screen** is now 1024 Bytes in length; also the first 400 Screens or so are _almost completely_ used by utilities and library-tools I collected or coded in these years; most of them are described in these pages. 
-
+The  __BLOCK__ disk access is completely my own work. In this implementation the disk-access uses some NEXTZXOS API, namely DOS_SET_POSITION ($0136), DOS_READ ($0112) and DOS_WRITE ($0115). All read'n'write BLOCK operations involve _the file_ via suitable F_OPEN NEXTZXOS API. It comes with a 16 MBytes file that is the straight concatenation of all Screens/BLOCKS. Despite of ZX-Microdrive version's legacy, each **Screen** is now 1,024 Bytes in length.
 In this implementation, a __Screen__ is formed by two __BLOCKs__: A Screen can be LOADed by ``LOAD`` using a _positive integer number_ to refer to the Screen and at any time, you can ``LOAD`` any part of that library and you can modify or improve it using the Line-Editor shown here below.
-
 Also, this implementation provides seven BUFFERs where Screen's BLOCKs can be edited using [Line Editor Facility](LineEditor).
 
 
 ## AUTOEXEC facility
 At the very first ``COLD`` startup, the word  ``AUTOEXEC`` is invoked and that in turn does a ``11 LOAD`` execution. In this implementation, it eventually loads some useful utilities such as the __Line-Editor__ (``90 LOAD``), the __Case-Of structure__ (``18 LOAD``), the __Debugger__ (``20 LOAD``) and __Full Screen Editor__ (``190 LOAD``), . You are also allowed to modify the content of Screen# 1.
-
 Once the first ``AUTOEXEC`` is executed it won't be executed again in the subsequent ``COLD`` or ``WARM`` start. But, you can execute it giving directly ``AUTOEXEC``. 
 
 
 ## LOAD from any source file
-Source file can be included using INCLUDE Forth definition that can handle file of any length but line-length is limited to 512 bytes. Another working way is to  ``OPEN#`` from Basic to make available to ``LOAD`` from within the Forth System using the _negative_ stream number instead of a positive Screen number. E.g. you can give   ``OPEN # 12,"src/chomp.f"   `` from BASIC an then use such file as a code-source loading the block "minus 12" i.e. ``-12 LOAD `` . The LOADed code is not echoed to video anymore. 
+Any source-file can be included using INCLUDE definition that handles file of any size but line-length is limited to 511 bytes, but NEEDS <NNNN> is the correct way to import these definitions non included in the core binary to keep the smallest possible size of the core itself.
 
 
 ## Output can be collected to file
 A standard  ``OPEN #13,"o>output.txt"``  is performed from Basic before entering Forth environment. It is possible to redirect any emitted output to "output.txt" file by selecting stream # 13. See Screen #252 for an example.
+
+
+## GRAPHICS Library
+The ZX Spectrum Next's machine can handle several Graphic-Modes and v-Forth is able to use them via  `NEEDS GRAPHICS`. In all the definitions of this library, the x-coordinate is the vertical distance from the top-left corner of the grid, the y-coordinate is the horizontal distance from the top-left corner of the grid. The core part of this library was written in Assembler to achieve an useful speed.
+
+
+## MOUSE Library
+An interrupt-driven mouse facility is made available via `NEEDS MOUSE`  which requires `INTERRUPTS` library. 
+Sprite #0 image is made a white arrow shape with shadow and its definition is given directly in Forth code, and this, by the way, shows how easily Forth language can perform such a task.
 
 
 ## Full-Screen-Editor
@@ -44,11 +50,10 @@ See the [dedicated Assembler Wiki-page](Assembler)  for details.
 
 
 ## MMU memory management unit
-This implementation provides a first experimental way to use the top 8K RAM bank at address E000-FFFF (MMU7) as a _heap memory_ access facility. There are some screens still working in progress that provide the words that introduce the concept of _FAR address_ to automatically switch to the right bank and calculate the right offset from E000 onward. See Screen# 80-85.
+Among ZX Spectrum Next new features is the huge amount of RAM. Strings are dictionary expensive, so it would be useful storing them in heap as constant-strings and fetch them at need. More, 8K of room is a good place to store an array of strings, or even numeric array and implement some matrices algebra.
+This implementation moved to HEAP the _Name-Space_ of Dictionary and also provides an _heap memory_ facility: The `HEAP` can be seen as a 64K “double-linked-list” area starting at 8K page $20. On the other hand it provides a way to fit any of 8K RAM bank at MMU7 slot (address E000-FFFF), for instance this is an easy addressing way to Layer 2 memory area
 
 
-
-
-
-
+## Floating Point Option
+There is a simple Floating-Point Option Library that exploits the native standard ZX Spectrum Floating-Point capabilities (via RST $28 service routine), with some differences. To load this Floating-point Option Library you have to use   `NEEDS FLOATING`.
 
