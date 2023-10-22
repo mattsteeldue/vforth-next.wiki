@@ -8,6 +8,9 @@ The binary-core is now built using Visual Studio Code resulting in less than 7.5
 
 For historical reasons, this Forth is greatly influenced by Oasis's White Lightning, but many parts come from many ideas I read in ad old book "_Forth: An Application Approach_ - D.Toppen - __1985 - McGraw-Hill__" (Italian translation "_Il Forth in pratica_ - D.Toppen - __1985 - McGraw-Hill__" ). Credits and thanks also must go to Marcos Cruz (programandala.net) the first person who appreciated my ZX-Microdrive version of this Forth. Also credits to Marcos Cruz's "Solo Forth" who gave me the idea of using IX register as NEXT address for instance.
 
+## Dot Command
+Starting from version 1.7 build 20231004 a dot-command  `.vforth`  can be used along with a plain vForth installation.
+ 
 
 ## Screen / BLOCK facility
 The  `BLOCK` disk access is completely my own work. In this implementation the disk-access uses some NEXTZXOS API, namely DOS_SET_POSITION ($0136), DOS_READ ($0112) and DOS_WRITE ($0115). All read'n'write BLOCK operations involve _the file_ via suitable F_OPEN NEXTZXOS API. It comes with a 16 MBytes file that is the straight concatenation of all Screens/BLOCKS. Despite of ZX-Microdrive version's legacy, each **Screen** is now 1,024 Bytes in length.
