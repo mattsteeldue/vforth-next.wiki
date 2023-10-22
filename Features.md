@@ -59,5 +59,5 @@ This implementation moves away the Dictionary _Name-Space_ and provides an _heap
 
 
 ## Floating Point Option
-There is a simple `FLOATING` Point Option Library that exploits the native standard ZX Spectrum Floating-Point capabilities (via RST $28 service routine), with a few differences. To load this Floating-point Option Library you have to use  `NEEDS FLOATING`.
+There is a simple `FLOATING` Point Option Library that exploits the native standard ZX Spectrum Floating-Point capabilities (via RST $28 service routine), with a few differences. To load this Floating-point Option Library you have to use  `NEEDS FLOATING`. This option can't work from dot-command.
 
