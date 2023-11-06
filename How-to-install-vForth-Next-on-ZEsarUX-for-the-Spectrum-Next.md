@@ -42,7 +42,7 @@ _NOTE:_ In ZEsarUX if you don’t name the img file extension `.mmc` then it won
 
 Forth System is loaded and activated by the Basic program C:/tools/vForth/forth17_loader.bas or via dot command `.vforth`.
 
-* Using dot comment: After this and restarting ZEsarUX then you should be able to launch vforth by typing .vforth in the “Command Line” of Spectrum Next.
-
 * Using the browser: Navigate to C:/TOOLS/VFORTH and select “Forth17_loader.bas”. 
+
+* Using dot comment: After this and restarting ZEsarUX then you should be able to launch vforth by typing .vforth in the “Command Line” of Spectrum Next. **NOTICE**: This feature is still under development, and at the time of writing causes a reset of the Next under ZEsarUX. 
 
