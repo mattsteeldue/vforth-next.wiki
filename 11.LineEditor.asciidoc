@@ -1,7 +1,8 @@
 # Line Editor
 
-The following definitions are available after you give `needs edit` or, if you're using the original blocks file, `190 LOAD`.
+This page is kept for historycal reasons because a Full Screen Editor is available via `needs edit`.
 
+The following definitions are available after you give `needs editor` or, if you're using the original blocks file, `180 LOAD`.
 Line Editor is formed by a dozen words that can operate on a single line of a given Screen and helps inspect things around.
 
 An edit session normally starts with a `LIST` on the desired Screen, this sets `SCR` user variable to the passed Screen number. `LIST` is a word already available in the “core” dictionary. To clear a Screen I foreseen a `BCLEAR` word, but I left it commented for now, deeming it too dangerous for my tastes; instead I usually use `BCOPY` from an actually empty **Screen**.
