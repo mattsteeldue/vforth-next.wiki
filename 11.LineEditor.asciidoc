@@ -1,6 +1,6 @@
 # Block Editor
 
-This page is kept for historycal reasons because a Full Screen Editor is available via `needs edit` that can be used modify any Screen once you made it the Current Screen using the `LIST` word. For example, you can give `11 LIST` to display the content of Screen # 11 and then `EDIT` to directly edit it. The Line-Editor itself is formed by a group of half-a-dozen definitions. See the dedicated Wiki-page for details.
+This page is kept for historycal reasons because a Full Screen Editor is available via `NEEDS EDIT` that can be used modify any Screen once you made it the Current Screen using the `LIST` word. For example, you can give `11 LIST` to display the content of Screen # 11 and then `EDIT` to directly edit it. The Line-Editor itself is formed by a group of half-a-dozen definitions. See the dedicated Wiki-page for details.
 
 Instead, the following definitions are available after you give `needs editor` or, if you're using the original blocks file, `180 LOAD`.
 Line Editor is formed by a dozen words that can operate on a single line of a given Screen and helps inspect things around.
