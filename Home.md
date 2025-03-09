@@ -1,6 +1,6 @@
 Welcome to the vforth-next wiki!
 
-A good place to start is [00.Home] (https://github.com/mattsteeldue/vforth-next/wiki/00.Home)
+A good place to start is https://github.com/mattsteeldue/vforth-next/wiki/00.Home
 
 ### Wiki content
 
