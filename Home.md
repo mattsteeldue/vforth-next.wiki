@@ -14,5 +14,5 @@ A good place to start is https://github.com/mattsteeldue/vforth-next/wiki/00.Hom
 * [The Assembler vocabulary](12.Assembler)
 * [Assembler reference](13.Assembler-reference)
 * [Debugger SEE decompile word](14.Debugger_SEE)
-* [How to upgrade vForth](40_Upgrading_vForth.md)
+* [How to upgrade vForth](40.Upgrading_vForth)
 
