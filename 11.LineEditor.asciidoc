@@ -101,7 +101,7 @@ This word accepts the following text and stores it to `PAD`. c is a text delimit
 
 ``TRUV	(				---)``
 “True video”. It disables Inverse-Video attribute mode. See also `INVV`.
-Questa definizione è disponibile solo dopo il caricamento del “Line Editor” tramite `10 LOAD`.
+This definition is available after `NEEDS TRUV`.
 
 
 ``WHERE	(	n1  n2		---	)``
